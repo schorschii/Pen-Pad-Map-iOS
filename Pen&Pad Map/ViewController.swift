@@ -44,10 +44,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
 
     @objc func btnLayersClick(_ sender: UIBarButtonItem) {
         let layersVC = LayersViewController(mapViewController: self)
-        let nav = UINavigationController(rootViewController: layersVC)
-        nav.navigationBar.barStyle = .black
-        nav.navigationBar.tintColor = .white
-        nav.modalPresentationStyle = .formSheet
+        let nav = UINavigationController.sheet(rootViewController: layersVC)
         present(nav, animated: true, completion: nil)
     }
 
@@ -205,10 +202,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
             self.markDirty()
             self.updateTitle()
         }
-        let nav = UINavigationController(rootViewController: projectsVC)
-        nav.navigationBar.barStyle = .black
-        nav.navigationBar.tintColor = .white
-        nav.modalPresentationStyle = .formSheet
+        let nav = UINavigationController.sheet(rootViewController: projectsVC)
         present(nav, animated: true, completion: nil)
     }
 
@@ -451,6 +445,41 @@ extension UIView {
             UIGraphicsEndImageContext()
             return UIImage(cgImage: image!.cgImage!)
         }
+    }
+}
+
+extension UINavigationController {
+    /// Navigation controller for the app's sheets. Before iOS 26 it gets an opaque dark bar
+    /// with white buttons, matching the main screen; on iOS 26 and later the system's
+    /// Liquid Glass bar is left as is.
+    static func sheet(rootViewController: UIViewController) -> UINavigationController {
+        let nav = UINavigationController(rootViewController: rootViewController)
+        let bar = nav.navigationBar
+        if #available(iOS 26.0, *) {
+            // Keep the default glass bar and button colours: they adapt to the content
+            // behind them, and white text would be unreadable on the light glass.
+        } else if #available(iOS 13.0, *) {
+            bar.tintColor = .white
+            // Since iOS 15 the bar is transparent at the top of a list by default
+            // ("scroll edge"), which put the white buttons on the white table.
+            // Use the same opaque dark look in every state.
+            let appearance = UINavigationBarAppearance()
+            appearance.configureWithOpaqueBackground()
+            appearance.backgroundColor = UIColor(white: 0.1, alpha: 1)
+            appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
+            appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+            bar.standardAppearance = appearance
+            bar.compactAppearance = appearance
+            bar.scrollEdgeAppearance = appearance
+            if #available(iOS 15.0, *) {
+                bar.compactScrollEdgeAppearance = appearance
+            }
+        } else {
+            bar.tintColor = .white
+            bar.barStyle = .black
+        }
+        nav.modalPresentationStyle = .formSheet
+        return nav
     }
 }
 
