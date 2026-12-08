@@ -127,7 +127,14 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
     }
 
     @objc func btnProjectsClick(_ sender: UIBarButtonItem) {
-        let sheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
+        let info = Bundle.main.infoDictionary
+        let appName = info?["CFBundleDisplayName"] as? String ?? info?["CFBundleName"] as? String ?? "Pen&Pad Map"
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        let sheet = UIAlertController(
+            title: appName,
+            message: String(format: NSLocalizedString("Version %@ (%@)", comment: ""), version, build),
+            preferredStyle: .actionSheet)
         sheet.addAction(UIAlertAction(title: NSLocalizedString("Speichern", comment: ""), style: .default, handler: { _ in
             if let id = self.currentProjectID, let name = self.currentProjectName {
                 self.saveProject(id: id, name: name)
@@ -148,6 +155,11 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
         }))
         sheet.addAction(UIAlertAction(title: NSLocalizedString("Als Bild speichern", comment: ""), style: .default, handler: { _ in
             self.saveAsImage()
+        }))
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("https://georg-sieber.de", comment: ""), style: .default, handler: { _ in
+            if let url = URL(string: "https://georg-sieber.de") {
+                UIApplication.shared.open(url)
+            }
         }))
         sheet.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: nil))
         sheet.popoverPresentationController?.barButtonItem = sender
