@@ -6,6 +6,7 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleLocalizations</key>
 	<array>
+		<string>en</string>
 		<string>de</string>
 	</array>
 	<key>CFBundleExecutable</key>
@@ -27,7 +28,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>This app wants to take pictures.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Bildschirmfoto zur Galerie hinzufügen</string>
+	<string>This app wants to save images to your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app wants to use your photos.</string>
 	<key>UILaunchStoryboardName</key>

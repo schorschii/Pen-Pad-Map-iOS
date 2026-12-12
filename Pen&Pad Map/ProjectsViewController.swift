@@ -32,7 +32,7 @@ class ProjectsViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = NSLocalizedString("Projekte", comment: "")
+        title = NSLocalizedString("Projects", comment: "")
         tableView.rowHeight = 72
         navigationItem.leftBarButtonItem = UIBarButtonItem(
             barButtonSystemItem: .cancel, target: self, action: #selector(cancel))
@@ -43,7 +43,7 @@ class ProjectsViewController: UITableViewController {
     private func updateEmptyState() {
         if projects.isEmpty {
             let label = UILabel()
-            label.text = NSLocalizedString("Keine gespeicherten Projekte", comment: "")
+            label.text = NSLocalizedString("No saved projects", comment: "")
             label.textAlignment = .center
             label.textColor = .gray
             tableView.backgroundView = label
@@ -79,7 +79,7 @@ class ProjectsViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, titleForDeleteConfirmationButtonForRowAt indexPath: IndexPath) -> String? {
-        return NSLocalizedString("Löschen", comment: "")
+        return NSLocalizedString("Delete", comment: "")
     }
 
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
@@ -89,7 +89,7 @@ class ProjectsViewController: UITableViewController {
             try ProjectStore.delete(id: project.id)
         } catch {
             let alert = UIAlertController(
-                title: NSLocalizedString("Löschen fehlgeschlagen", comment: ""),
+                title: NSLocalizedString("Deletion Failed", comment: ""),
                 message: error.localizedDescription, preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: nil))
             present(alert, animated: true, completion: nil)

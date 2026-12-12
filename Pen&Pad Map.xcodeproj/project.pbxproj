@@ -17,6 +17,8 @@
 		56EF06D52258E8F2009120AD /* ProjectsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56EF06D42258E8F2009120AD /* ProjectsViewController.swift */; };
 		56EF06D72258E8F2009120AD /* PredefinedGraphics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56EF06D62258E8F2009120AD /* PredefinedGraphics.swift */; };
 		56EF06D92258E8F2009120AD /* DemoMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56EF06D82258E8F2009120AD /* DemoMap.swift */; };
+		56EF06E12258E8F2009120AD /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 56EF06E02258E8F2009120AD /* Localizable.strings */; };
+		56EF06E52258E8F2009120AD /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 56EF06E42258E8F2009120AD /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +34,8 @@
 		56EF06D42258E8F2009120AD /* ProjectsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectsViewController.swift; sourceTree = "<group>"; };
 		56EF06D62258E8F2009120AD /* PredefinedGraphics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PredefinedGraphics.swift; sourceTree = "<group>"; };
 		56EF06D82258E8F2009120AD /* DemoMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMap.swift; sourceTree = "<group>"; };
+		56EF06E22258E8F2009120AD /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		56EF06E62258E8F2009120AD /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +79,8 @@
 				56EF06D62258E8F2009120AD /* PredefinedGraphics.swift */,
 				56EF06D82258E8F2009120AD /* DemoMap.swift */,
 				56EF06C72258E8F4009120AD /* Info.plist */,
+				56EF06E02258E8F2009120AD /* Localizable.strings */,
+				56EF06E42258E8F2009120AD /* InfoPlist.strings */,
 			);
 			path = "Pen&Pad Map";
 			sourceTree = "<group>";
@@ -117,9 +123,10 @@
 			};
 			buildConfigurationList = 56EF06B32258E8F2009120AD /* Build configuration list for PBXProject "Pen&Pad Map" */;
 			compatibilityVersion = "Xcode 9.3";
-			developmentRegion = de;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				en,
 				de,
 				Base,
 			);
@@ -141,6 +148,8 @@
 				56EF06C62258E8F4009120AD /* LaunchScreen.storyboard in Resources */,
 				56EF06C32258E8F4009120AD /* Assets.xcassets in Resources */,
 				56EF06C12258E8F2009120AD /* Main.storyboard in Resources */,
+				56EF06E12258E8F2009120AD /* Localizable.strings in Resources */,
+				56EF06E52258E8F2009120AD /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +187,22 @@
 				56EF06C52258E8F4009120AD /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		56EF06E02258E8F2009120AD /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				56EF06E22258E8F2009120AD /* de */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		56EF06E42258E8F2009120AD /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				56EF06E62258E8F2009120AD /* de */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

@@ -26,14 +26,14 @@ enum PredefinedGraphics {
         let light = UIColor.white
         let dark = UIColor(white: 0.25, alpha: 1)
         return [
-            (NSLocalizedString("rot", comment: ""), UIColor(red: 0.86, green: 0.20, blue: 0.18, alpha: 1), light),
-            (NSLocalizedString("grün", comment: ""), UIColor(red: 0.20, green: 0.65, blue: 0.30, alpha: 1), light),
-            (NSLocalizedString("blau", comment: ""), UIColor(red: 0.16, green: 0.45, blue: 0.85, alpha: 1), light),
-            (NSLocalizedString("gelb", comment: ""), UIColor(red: 0.98, green: 0.82, blue: 0.15, alpha: 1), dark),
-            (NSLocalizedString("pink", comment: ""), UIColor(red: 0.93, green: 0.40, blue: 0.67, alpha: 1), light),
-            (NSLocalizedString("schwarz", comment: ""), UIColor(white: 0.13, alpha: 1), light),
-            (NSLocalizedString("weiß", comment: ""), UIColor(white: 0.98, alpha: 1), dark),
-            (NSLocalizedString("grau", comment: ""), UIColor(white: 0.55, alpha: 1), light),
+            (NSLocalizedString("Red", comment: ""), UIColor(red: 0.86, green: 0.20, blue: 0.18, alpha: 1), light),
+            (NSLocalizedString("Green", comment: ""), UIColor(red: 0.20, green: 0.65, blue: 0.30, alpha: 1), light),
+            (NSLocalizedString("Blue", comment: ""), UIColor(red: 0.16, green: 0.45, blue: 0.85, alpha: 1), light),
+            (NSLocalizedString("Yellow", comment: ""), UIColor(red: 0.98, green: 0.82, blue: 0.15, alpha: 1), dark),
+            (NSLocalizedString("Pink", comment: ""), UIColor(red: 0.93, green: 0.40, blue: 0.67, alpha: 1), light),
+            (NSLocalizedString("Black", comment: ""), UIColor(white: 0.13, alpha: 1), light),
+            (NSLocalizedString("White", comment: ""), UIColor(white: 0.98, alpha: 1), dark),
+            (NSLocalizedString("Gray", comment: ""), UIColor(white: 0.55, alpha: 1), light),
         ]
     }()
 
@@ -42,10 +42,10 @@ enum PredefinedGraphics {
 
     static let categories: [PredefinedGraphicCategory] = [
         PredefinedGraphicCategory(
-            title: NSLocalizedString("Spielfiguren", comment: ""),
+            title: NSLocalizedString("Player Tokens", comment: ""),
             graphics: colors.map { entry in
                 PredefinedGraphic(
-                    name: String(format: NSLocalizedString("Spieler %@", comment: ""), entry.name),
+                    name: String(format: NSLocalizedString("%@ Player", comment: ""), entry.name),
                     size: playerSize,
                     image: playerImage(color: entry.color, symbol: entry.symbol))
             }),
@@ -53,15 +53,15 @@ enum PredefinedGraphics {
             title: NSLocalizedString("Pins", comment: ""),
             graphics: colors.map { entry in
                 PredefinedGraphic(
-                    name: String(format: NSLocalizedString("Pin %@", comment: ""), entry.name),
+                    name: String(format: NSLocalizedString("%@ Pin", comment: ""), entry.name),
                     size: pinSize,
                     image: pinImage(color: entry.color, symbol: entry.symbol))
             }),
         PredefinedGraphicCategory(
-            title: NSLocalizedString("Karten", comment: ""),
+            title: NSLocalizedString("Maps", comment: ""),
             graphics: [
                 PredefinedGraphic(
-                    name: NSLocalizedString("Demo-Karte", comment: ""),
+                    name: NSLocalizedString("Demo Map", comment: ""),
                     size: DemoMap.size,
                     image: DemoMap.render()),
             ]),
@@ -149,7 +149,7 @@ class GraphicsPickerViewController: UITableViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = NSLocalizedString("Grafik hinzufügen", comment: "")
+        title = NSLocalizedString("Add Graphic", comment: "")
         tableView.rowHeight = 64
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: cellIdentifier)
     }

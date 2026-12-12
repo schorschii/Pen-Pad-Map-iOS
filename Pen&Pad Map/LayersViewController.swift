@@ -23,7 +23,7 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = NSLocalizedString("Ebenen", comment: "")
+        title = NSLocalizedString("Layers", comment: "")
         tableView.rowHeight = 64
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: cellIdentifier)
         navigationItem.leftBarButtonItem = editButtonItem
@@ -43,7 +43,7 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
     private func updateEmptyState() {
         if layers.isEmpty {
             let label = UILabel()
-            label.text = NSLocalizedString("Keine Ebenen vorhanden", comment: "")
+            label.text = NSLocalizedString("No layers", comment: "")
             label.textAlignment = .center
             label.textColor = .gray
             tableView.backgroundView = label
@@ -62,13 +62,13 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
 
     @objc private func addLayer(_ sender: UIBarButtonItem) {
         let sheet = UIAlertController(title: nil, message: nil, preferredStyle: .actionSheet)
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Foto auswählen", comment: ""), style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Choose Photo", comment: ""), style: .default, handler: { _ in
             self.pickPhoto(sender)
         }))
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Grafik hinzufügen", comment: ""), style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Add Graphic", comment: ""), style: .default, handler: { _ in
             self.pickGraphic()
         }))
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: nil))
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
         sheet.popoverPresentationController?.barButtonItem = sender
         present(sheet, animated: true, completion: nil)
     }
@@ -129,8 +129,8 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
         button.setTitle(isLocked ? "🔒" : "🔓", for: .normal)
         button.alpha = isLocked ? 1 : 0.35
         button.accessibilityLabel = isLocked
-            ? NSLocalizedString("Entsperren", comment: "")
-            : NSLocalizedString("Sperren", comment: "")
+            ? NSLocalizedString("Unlock", comment: "")
+            : NSLocalizedString("Lock", comment: "")
         button.addTarget(self, action: #selector(toggleLock(_:)), for: .touchUpInside)
         return button
     }
@@ -152,7 +152,7 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
     private func rename(at indexPath: IndexPath) {
         let layer = layers[indexPath.row]
         let alert = UIAlertController(
-            title: NSLocalizedString("Ebene umbenennen", comment: ""),
+            title: NSLocalizedString("Rename Layer", comment: ""),
             message: nil,
             preferredStyle: .alert)
         alert.addTextField { textField in
@@ -161,8 +161,8 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
             textField.clearButtonMode = .whileEditing
             textField.autocapitalizationType = .sentences
         }
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: nil))
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Speichern", comment: ""), style: .default, handler: { [weak self, weak alert] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Save", comment: ""), style: .default, handler: { [weak self, weak alert] _ in
             let newName = alert?.textFields?.first?.text?
                 .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             guard let self = self, !newName.isEmpty, newName != layer.name,
@@ -193,7 +193,7 @@ class LayersViewController: UITableViewController, UIImagePickerControllerDelega
     }
 
     override func tableView(_ tableView: UITableView, titleForDeleteConfirmationButtonForRowAt indexPath: IndexPath) -> String? {
-        return NSLocalizedString("Entfernen", comment: "")
+        return NSLocalizedString("Remove", comment: "")
     }
 
     override func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {

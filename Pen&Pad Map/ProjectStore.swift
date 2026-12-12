@@ -43,7 +43,7 @@ enum ProjectStoreError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingImage(let layerName):
-            return String(format: NSLocalizedString("Das Bild der Ebene „%@“ fehlt.", comment: ""), layerName)
+            return String(format: NSLocalizedString("The image of layer “%@” is missing.", comment: ""), layerName)
         }
     }
 }

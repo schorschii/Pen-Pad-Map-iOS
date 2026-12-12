@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Diese App möchte Fotos aufnehmen.";
+"NSPhotoLibraryUsageDescription" = "Diese App möchte auf deine Fotos zugreifen.";
+"NSPhotoLibraryAddUsageDescription" = "Bildschirmfoto zur Galerie hinzufügen";

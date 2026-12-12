@@ -17,10 +17,10 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationItem.leftBarButtonItem = UIBarButtonItem(
-            title: NSLocalizedString("Ebenen", comment: ""),
+            title: NSLocalizedString("Layers", comment: ""),
             style: .plain, target: self, action: #selector(btnLayersClick))
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: NSLocalizedString("Projekte", comment: ""),
+            title: NSLocalizedString("Projects", comment: ""),
             style: .plain, target: self, action: #selector(btnProjectsClick))
         updateTitle()
         if let lastID = UserDefaults.standard.string(forKey: lastProjectKey) {
@@ -39,7 +39,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
         return mainViewContainer.subviews.reversed().compactMap { $0 as? LayerImageView }
     }
 
-    /// Used to give new layers a unique default name ("Ebene 1", "Ebene 2", …).
+    /// Used to give new layers a unique default name ("Layer 1", "Layer 2", …).
     private var layerCounter = 0
 
     @objc func btnLayersClick(_ sender: UIBarButtonItem) {
@@ -61,7 +61,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
         layerCounter += 1
         let newImg = makeLayerView(
             image: image,
-            name: String(format: NSLocalizedString("Ebene %d", comment: ""), layerCounter))
+            name: String(format: NSLocalizedString("Layer %d", comment: ""), layerCounter))
         newImg.frame = CGRect(x: 0, y: 70, width: finalWidth, height: finalHeight)
         mainViewContainer.addSubview(newImg)
         markDirty()
@@ -135,7 +135,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
             title: appName,
             message: String(format: NSLocalizedString("Version %@ (%@)", comment: ""), version, build),
             preferredStyle: .actionSheet)
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Speichern", comment: ""), style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Save", comment: ""), style: .default, handler: { _ in
             if let id = self.currentProjectID, let name = self.currentProjectName {
                 self.saveProject(id: id, name: name)
             } else {
@@ -143,17 +143,17 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
             }
         }))
         if currentProjectID != nil {
-            sheet.addAction(UIAlertAction(title: NSLocalizedString("Speichern unter…", comment: ""), style: .default, handler: { _ in
+            sheet.addAction(UIAlertAction(title: NSLocalizedString("Save As…", comment: ""), style: .default, handler: { _ in
                 self.askForProjectName { name in self.saveProject(id: UUID().uuidString, name: name) }
             }))
         }
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Öffnen…", comment: ""), style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Open…", comment: ""), style: .default, handler: { _ in
             self.showProjectList()
         }))
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Neues Projekt", comment: ""), style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("New Project", comment: ""), style: .default, handler: { _ in
             self.confirmDiscardChanges { self.newProject() }
         }))
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Als Bild speichern", comment: ""), style: .default, handler: { _ in
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Save as Image", comment: ""), style: .default, handler: { _ in
             self.saveAsImage()
         }))
         sheet.addAction(UIAlertAction(title: NSLocalizedString("https://georg-sieber.de", comment: ""), style: .default, handler: { _ in
@@ -161,27 +161,27 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
                 UIApplication.shared.open(url)
             }
         }))
-        sheet.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: nil))
+        sheet.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
         sheet.popoverPresentationController?.barButtonItem = sender
         present(sheet, animated: true, completion: nil)
     }
 
     private func askForProjectName(completion: @escaping (String) -> Void) {
         let alert = UIAlertController(
-            title: NSLocalizedString("Projekt speichern", comment: ""),
+            title: NSLocalizedString("Save Project", comment: ""),
             message: nil,
             preferredStyle: .alert)
         alert.addTextField { textField in
             textField.text = self.currentProjectName
-            textField.placeholder = NSLocalizedString("Projektname", comment: "")
+            textField.placeholder = NSLocalizedString("Project Name", comment: "")
             textField.clearButtonMode = .whileEditing
             textField.autocapitalizationType = .sentences
         }
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: nil))
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Speichern", comment: ""), style: .default, handler: { [weak alert] _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Save", comment: ""), style: .default, handler: { [weak alert] _ in
             let name = alert?.textFields?.first?.text?
                 .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            completion(name.isEmpty ? NSLocalizedString("Unbenanntes Projekt", comment: "") : name)
+            completion(name.isEmpty ? NSLocalizedString("Untitled Project", comment: "") : name)
         }))
         present(alert, animated: true, completion: nil)
     }
@@ -197,7 +197,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
             isDirty = false
             updateTitle()
         } catch {
-            showError(title: NSLocalizedString("Speichern fehlgeschlagen", comment: ""), error: error)
+            showError(title: NSLocalizedString("Saving Failed", comment: ""), error: error)
         }
     }
 
@@ -237,7 +237,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
             updateTitle()
         } catch {
             if reportErrors {
-                showError(title: NSLocalizedString("Öffnen fehlgeschlagen", comment: ""), error: error)
+                showError(title: NSLocalizedString("Opening Failed", comment: ""), error: error)
             } else {
                 // E.g. the remembered project was deleted: start with an empty map instead.
                 currentProjectID = nil
@@ -265,11 +265,11 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
             return
         }
         let alert = UIAlertController(
-            title: NSLocalizedString("Ungespeicherte Änderungen", comment: ""),
-            message: NSLocalizedString("Die aktuellen Änderungen gehen verloren.", comment: ""),
+            title: NSLocalizedString("Unsaved Changes", comment: ""),
+            message: NSLocalizedString("Your current changes will be lost.", comment: ""),
             preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: nil))
-        alert.addAction(UIAlertAction(title: NSLocalizedString("Verwerfen", comment: ""), style: .destructive, handler: { _ in
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("Discard", comment: ""), style: .destructive, handler: { _ in
             action()
         }))
         // The project list may still be on screen; present on top of whatever is showing.
@@ -288,7 +288,7 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
     private func saveAsImage() {
         UIImageWriteToSavedPhotosAlbum(mainViewContainer.asImage(), nil, nil, nil)
         let alert = UIAlertController(
-            title: NSLocalizedString("Als Bild gespeichert", comment: ""),
+            title: NSLocalizedString("Saved as Image", comment: ""),
             message: NSLocalizedString("", comment: ""),
             preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: { (_) in
@@ -317,34 +317,34 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
         if(sender.state == .began) {
             let layer = sender.view as? LayerImageView
             let alert = UIAlertController(
-                title: layer?.name ?? NSLocalizedString("Ausgewähltes Objekt", comment: ""),
+                title: layer?.name ?? NSLocalizedString("Selected Object", comment: ""),
                 message: NSLocalizedString("", comment: ""),
                 preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Abbruch", comment: ""), style: .cancel, handler: { (_) in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: { (_) in
             }))
             if let layer = layer {
                 let title = layer.isLocked
-                    ? NSLocalizedString("Entsperren", comment: "")
-                    : NSLocalizedString("Sperren", comment: "")
+                    ? NSLocalizedString("Unlock", comment: "")
+                    : NSLocalizedString("Lock", comment: "")
                 alert.addAction(UIAlertAction(title: title, style: .default, handler: { _ in
                     layer.isLocked.toggle()
                     self.markDirty()
                 }))
             }
-            alert.addAction(UIAlertAction(title: NSLocalizedString("In den Vordergrund", comment: ""), style: .default, handler: { (_) in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Bring to Front", comment: ""), style: .default, handler: { (_) in
                 if(sender.view != nil) {
                     self.mainViewContainer.bringSubviewToFront(sender.view!)
                     self.markDirty()
                 }
             }))
-            alert.addAction(UIAlertAction(title: NSLocalizedString("In den Hintergrund", comment: ""), style: .default, handler: { (_) in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Send to Back", comment: ""), style: .default, handler: { (_) in
                 if(sender.view != nil) {
                     self.mainViewContainer.sendSubviewToBack(sender.view!)
                     self.mainViewContainer.sendSubviewToBack(self.imgBg)
                     self.markDirty()
                 }
             }))
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Entfernen", comment: ""), style: .destructive, handler: { (_) in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Remove", comment: ""), style: .destructive, handler: { (_) in
                 if(sender.view != nil) {
                     sender.view!.removeFromSuperview()
                     self.markDirty()
