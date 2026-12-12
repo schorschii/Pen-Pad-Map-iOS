@@ -60,12 +60,28 @@ enum PredefinedGraphics {
         PredefinedGraphicCategory(
             title: NSLocalizedString("Maps", comment: ""),
             graphics: [
-                PredefinedGraphic(
-                    name: NSLocalizedString("Demo Map", comment: ""),
-                    size: DemoMap.size,
-                    image: DemoMap.render()),
-            ]),
+                map(name: NSLocalizedString("Landscape", comment: ""), asset: "map_island"),
+                map(name: NSLocalizedString("Dungeon", comment: ""), asset: "map_dungeon"),
+            ].compactMap { $0 }),
     ]
+
+    // MARK: - Maps
+
+    /// Pixels per point the SVG maps are rasterized at (a 480 pt wide map becomes 1440 px).
+    private static let mapRenderScale: CGFloat = 3
+
+    /// A map from the asset catalog. The SVG's size is the map's initial size in points;
+    /// its vector data is rasterized at `mapRenderScale`, so it stays sharp when enlarged.
+    private static func map(name: String, asset: String) -> PredefinedGraphic? {
+        guard let vector = UIImage(named: asset) else { return nil }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = mapRenderScale
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: vector.size, format: format).image { _ in
+            vector.draw(in: CGRect(origin: .zero, size: vector.size))
+        }
+        return PredefinedGraphic(name: name, size: vector.size, image: image)
+    }
 
     // MARK: - Drawing
 
