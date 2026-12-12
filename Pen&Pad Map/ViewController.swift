@@ -67,12 +67,15 @@ class ViewController: UIViewController, UIGestureRecognizerDelegate {
         markDirty()
     }
 
-    /// Places a predefined graphic in the middle of the map at its natural size.
+    /// Places a predefined graphic in the middle of the map. Maps are scaled to the largest
+    /// size that fits the map view; other graphics keep their natural size (shrunk if too big).
     func addLayer(graphic: PredefinedGraphic) {
-        let newImg = makeLayerView(image: graphic.image, name: uniqueLayerName(graphic.name))
-        let fit = min(1, mainViewContainer.bounds.width / graphic.size.width,
+        let fit = min(mainViewContainer.bounds.width / graphic.size.width,
                       mainViewContainer.bounds.height / graphic.size.height)
-        newImg.bounds = CGRect(x: 0, y: 0, width: graphic.size.width * fit, height: graphic.size.height * fit)
+        let scale = graphic.fillsScreen ? fit : min(1, fit)
+        let size = CGSize(width: graphic.size.width * scale, height: graphic.size.height * scale)
+        let newImg = makeLayerView(image: graphic.image(displayedAt: size), name: uniqueLayerName(graphic.name))
+        newImg.bounds = CGRect(origin: .zero, size: size)
         newImg.center = CGPoint(x: mainViewContainer.bounds.midX, y: mainViewContainer.bounds.midY)
         mainViewContainer.addSubview(newImg)
         markDirty()

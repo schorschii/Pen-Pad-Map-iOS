@@ -7,13 +7,16 @@
 "Blue" = "blau";
 "Bring to Front" = "In den Vordergrund";
 "Cancel" = "Abbruch";
+"Chess Board" = "Schachbrett";
 "Choose Photo" = "Foto auswählen";
 "Delete" = "Löschen";
 "Deletion Failed" = "Löschen fehlgeschlagen";
 "Landscape" = "Landschaft";
+"Ludo Board" = "Ludo-Brett";
 "Dungeon" = "Verlies";
 "Discard" = "Verwerfen";
 "Gray" = "grau";
+"Go Board" = "Go-Brett";
 "Green" = "grün";
 "Layer %d" = "Ebene %d";
 "Layers" = "Ebenen";

@@ -6,12 +6,30 @@
 import UIKit
 
 /// A built-in graphic that can be placed on the map as a layer.
-/// Graphics are drawn in code at a high scale, so they stay sharp when pinched larger.
+/// Tokens and pins are drawn in code at a high scale, so they stay sharp when pinched larger;
+/// maps are SVG assets that are rasterized when placed.
 struct PredefinedGraphic {
     let name: String
-    /// Initial on-map size in points.
+    /// Natural size in points; tokens and pins are placed at this size.
     let size: CGSize
+    /// For maps the vector image from the asset catalog, otherwise a high-resolution bitmap.
     let image: UIImage
+    /// Maps are scaled up to fill the map view when placed.
+    var fillsScreen = false
+    /// False for maps with a transparent background, so the transparency is kept when rasterizing.
+    var isOpaque = true
+
+    /// The image to place at `displaySize`. Maps are rasterized from their vector data,
+    /// so they are sharp at the size they are shown; other graphics are returned unchanged.
+    func image(displayedAt displaySize: CGSize) -> UIImage {
+        guard fillsScreen else { return image }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = UIScreen.main.scale
+        format.opaque = isOpaque
+        return UIGraphicsImageRenderer(size: displaySize, format: format).image { _ in
+            image.draw(in: CGRect(origin: .zero, size: displaySize))
+        }
+    }
 }
 
 struct PredefinedGraphicCategory {
@@ -42,6 +60,15 @@ enum PredefinedGraphics {
 
     static let categories: [PredefinedGraphicCategory] = [
         PredefinedGraphicCategory(
+            title: NSLocalizedString("Maps", comment: ""),
+            graphics: [
+                map(name: NSLocalizedString("Landscape", comment: ""), asset: "map_island"),
+                map(name: NSLocalizedString("Dungeon", comment: ""), asset: "map_dungeon"),
+                map(name: NSLocalizedString("Ludo Board", comment: ""), asset: "map_ludo", isOpaque: false),
+                map(name: NSLocalizedString("Chess Board", comment: ""), asset: "map_chess"),
+                map(name: NSLocalizedString("Go Board", comment: ""), asset: "map_go"),
+            ].compactMap { $0 }),
+        PredefinedGraphicCategory(
             title: NSLocalizedString("Player Tokens", comment: ""),
             graphics: colors.map { entry in
                 PredefinedGraphic(
@@ -57,30 +84,15 @@ enum PredefinedGraphics {
                     size: pinSize,
                     image: pinImage(color: entry.color, symbol: entry.symbol))
             }),
-        PredefinedGraphicCategory(
-            title: NSLocalizedString("Maps", comment: ""),
-            graphics: [
-                map(name: NSLocalizedString("Landscape", comment: ""), asset: "map_island"),
-                map(name: NSLocalizedString("Dungeon", comment: ""), asset: "map_dungeon"),
-            ].compactMap { $0 }),
     ]
 
     // MARK: - Maps
 
-    /// Pixels per point the SVG maps are rasterized at (a 480 pt wide map becomes 1440 px).
-    private static let mapRenderScale: CGFloat = 3
-
-    /// A map from the asset catalog. The SVG's size is the map's initial size in points;
-    /// its vector data is rasterized at `mapRenderScale`, so it stays sharp when enlarged.
-    private static func map(name: String, asset: String) -> PredefinedGraphic? {
+    /// A map from the asset catalog (an SVG with preserved vector data); the SVG's size
+    /// gives the aspect ratio. Rasterized only when placed, see `image(displayedAt:)`.
+    private static func map(name: String, asset: String, isOpaque: Bool = true) -> PredefinedGraphic? {
         guard let vector = UIImage(named: asset) else { return nil }
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = mapRenderScale
-        format.opaque = true
-        let image = UIGraphicsImageRenderer(size: vector.size, format: format).image { _ in
-            vector.draw(in: CGRect(origin: .zero, size: vector.size))
-        }
-        return PredefinedGraphic(name: name, size: vector.size, image: image)
+        return PredefinedGraphic(name: name, size: vector.size, image: vector, fillsScreen: true, isOpaque: isOpaque)
     }
 
     // MARK: - Drawing
